@@ -4,6 +4,8 @@
 
 Windows内の写真と音声を言葉で探す無料のローカルAI検索アプリです。写真は参照画像からも探せます。EmbeddingGemma 2による処理はPC内で行い、写真・音声・検索語を外部へ送信しません。
 
+1.2.0ではフォルダー登録から検索までの手順を画面に表示し、音声を聞きながら時刻と見出しを記録できるようになりました。[1.2.0の変更点](docs/RELEASE_NOTES_V1_2.md)
+
 1.1.0ではWAV（非圧縮PCM 16bit）・MP3・FLACを時刻付きの区間として検索し、前後を含めて再生できます。対応範囲は [リリースノート](docs/RELEASE_NOTES_V1_1.md)、検索品質と負荷の実測は [音声機能の評価](docs/AUDIO_RELEASE_EVALUATION.md) を参照してください。
 
 ![検索画面（人工画像による動作例）](docs/images/search.png)
@@ -12,7 +14,7 @@ Windows内の写真と音声を言葉で探す無料のローカルAI検索ア�
 
 インストールから初回設定・写真検索までの [公式ブログ解説（1.0.1の画面）](https://blog.videdegi.com/2026/10/sakuloca.html) もご覧ください。
 
-**[GitHub Releases](https://github.com/VIDEdegi/sakuloca/releases/latest)** から Windows x64 用のセットアップ（`SakuLoca_1.1.0_x64-setup.exe`）を取得してください。「Source code」は開発者向けで、通常のインストーラーではありません。
+**[GitHub Releases](https://github.com/VIDEdegi/sakuloca/releases/latest)** から Windows x64 用のセットアップ（`SakuLoca_1.2.0_x64-setup.exe`）を取得してください。「Source code」は開発者向けで、通常のインストーラーではありません。
 
 1. セットアップを実行。未署名のためWindows/SmartScreenの警告が出る場合があります。公式配布元とSHA256SUMSを確認してください。
 2. 初回案内でPCを診断し、既存の `.litertlm` モデルを指定するか、配布元・容量・条件を確認して公式モデルを取得。
