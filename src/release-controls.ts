@@ -24,7 +24,7 @@ export class ReleaseControls extends LitElement {
   @state() private errors={total:0,items:[] as {id:number;path:string;error:string}[]};
   @state() private errorOffset=0;
   @state() private section='model';
-  @state() private version='1.1.0';
+  @state() private version='1.2.0';
   private initialized=false;
   private previousModel='';
   private previousBackend='';

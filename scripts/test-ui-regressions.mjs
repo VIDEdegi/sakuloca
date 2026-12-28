@@ -131,3 +131,57 @@ console.log('PASS neighboring audio windows retain the same source and stop old 
   assert.equal(app.mediaKind,'audio');
 }
 console.log('PASS old Workers cannot accidentally start photo work from audio mode');
+
+{
+  const {context}=fixture();
+  context.timecode=ms=>String(ms/1000);
+  const app=new context.App();
+  const file={id:6,mtime_ns:42,path:'private/test.wav',size:90,start_ms:20000,match_start_ms:25000,duration_ms:80000};
+  const audio={currentTime:7.95};
+  app.audioPreview={file};
+  app.requestUpdate=()=>{};
+  app.renderRoot={querySelector:s=>s==='#audio-preview audio'?audio:null};
+  app.addCue(file);
+  const cues=app.audioCues.get(app.cueKey(file));
+  assert.ok(cues.has(27));
+  cues.set(27,'拍手');
+  audio.currentTime=2;
+  app.addCue(file);
+  audio.currentTime=27;
+  app.addCue({...file,start_ms:0});
+  assert.equal(cues.size,2);
+  assert.equal(cues.get(27),'拍手');
+  audio.currentTime=60;
+  app.addCue(file);
+  assert.equal(cues.size,2);
+  assert.notEqual(app.cueKey(file),app.cueKey({...file,mtime_ns:43}));
+  let text;
+  context.copyText=async value=>{text=value;return true};
+  await app.copyCues(file);
+  assert.equal(text,'22 見出しなし\n27 拍手');
+  context.copyText=async()=>false;
+  await app.copyCues(file);
+  assert.match(app.cueMessage,/コピーできません/);
+}
+console.log('PASS audio cue positions use the original clock, merge overlaps, omit paths and report copy failure');
+
+{
+  const {context}=fixture();
+  const app=new context.App();
+  context.timecode=value=>String(value);
+  context.styleMap=style=>style;
+  const pos=app.audioMark({start_ms:25000,end_ms:55000,duration_ms:80000}).values[2];
+  assert.equal(pos.values[0].left,'31.25%');
+  assert.equal(pos.values[0].width,'37.5%');
+  for (const duration_ms of [undefined,0,50000]) {
+    assert.equal(app.audioMark({start_ms:25000,end_ms:55000,duration_ms}).values[2],null);
+  }
+  app.status={model_bytes:1,running:false};
+  app.folders=[{path:'sample',enabled:false}];
+  const guide=app.emptyResults(0,0,[],false);
+  assert.ok(guide.values.includes('検索するフォルダーを選んでください'));
+  app.status.running=true;
+  app.status.progress={phase:'indexing'};
+  assert.ok(app.emptyResults(0,1,[],false).values.includes('写真を解析中'));
+}
+console.log('PASS audio interval positions use the source duration and setup guidance follows folder state');
